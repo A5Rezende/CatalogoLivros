@@ -1,0 +1,18 @@
+{
+    "livros": [
+        {
+            "id": "1",
+            "titulo": "Dom Casmurro",
+            "paginas": 256,
+            "categoria": "Literatura",
+            "descriçao": "Uma das maiores obras da literartura brasileira."
+        },
+        {
+            "id": "2",
+            "titulo": "O Diario de Anne Frank",
+            "paginas": 352,
+            "categoria": "Biografia",
+            "descriçao": "Um relato de uma jovem que vivia escondida durante a ocupação nazista."
+        }
+    ]
+}
