@@ -1,4 +1,22 @@
+import { useState, useEffect } from "react"
+import { Link } from "react-router-dom"
+import api from "../services/api"
+
 export default function LivroList() {
+    // Armazenar a lista de livros
+    const [livros, setLivros] = useState([])
+    
+    // Será execultado quando a pagina for carregada
+    useEffect(() => {
+        carregarLivros()
+    }, [])
+
+    // Função para buscar a lista de livros do beackend
+    const carregarLivros = async() => {
+        const resposta = await api.get("/livros")
+        setLivros(resposta.data)
+    }
+
     return (
         <div className="container card p-0 mt-5">
             <div className="card-header text-center">
@@ -13,16 +31,25 @@ export default function LivroList() {
                             <th>Páginas</th>
                             <th>Categoria</th>
                             <th>Descrição</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>01</td>
-                            <td>Teste</td>
-                            <td>100</td>
-                            <td>Literatura</td>
-                            <td>Descrição do Livro</td>
-                        </tr>
+                        {livros.map((livro) => (
+                            <tr key={livro.id}>
+                                <td>{livro.id}</td>
+                                <td>{livro.titulo}</td>
+                                <td>{livro.paginas}</td>
+                                <td>{livro.categoria}</td>
+                                <td>{livro.descricao}</td>
+                                <td>
+                                    <div className="btn-group">
+                                        <Link className="btn btn-sm btn-primary m-1" to={`/editar/${livro.id}`}>Editar</Link>
+                                        <Link className="btn btn-sm btn-danger m-1">Excluir</Link>
+                                    </div>
+                                </td>
+                            </tr>
+                        ))}
                     </tbody>
                 </table>
             </div>
