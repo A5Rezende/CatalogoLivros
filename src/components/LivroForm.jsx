@@ -13,6 +13,18 @@ export default function LivroForm() {
     // Hook para navegação programática
     const navigate = useNavigate();
 
+    // Leitura dos dados para edição
+    useEffect(() => {
+        if (id) {
+            api.get(`/livros/${id}`).then((resposta) => {
+                setTitulo(resposta.data.titulo)
+                setPaginas(resposta.data.paginas)
+                setCategoria(resposta.data.categoria)
+                setDescricao(resposta.data.descricao)
+            })
+        }
+    }, [id])
+
     // Salvar os dados
     const salvar = async (event) => {
         // Desativa o comportamento padrão do navegador (atualizar a pagina)
